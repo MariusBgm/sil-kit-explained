@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SIL Kit explained: virtual time</title>
+    <meta name="description" content="An interactive explanation of how SIL Kit participants synchronize virtual time: steps, NextSimTask announcements, and what that guarantees about messages.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='1' width='4' height='6' rx='1' fill='%232f5fb3'/%3E%3Crect x='9' y='5' width='4' height='10' rx='1' fill='%232f5fb3'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/timesync.css">
+</head>
+<body>
+<header class="site-head">
+    <a class="brand" href="./">SIL Kit <span>explained</span></a>
+    <nav aria-label="External">
+        <a href="https://vectorgrp.github.io/sil-kit-docs/">Docs</a>
+        <a href="https://github.com/vectorgrp/sil-kit">GitHub</a>
+    </nav>
+</header>
+
+<main>
+    <article class="prose">
+        <p class="kicker">Virtual time synchronization</p>
+        <h1>How SIL Kit participants agree on time</h1>
+        <p class="lead">
+            In a SIL Kit simulation, ECU models, bus simulations and test tools each run as their own process,
+            often on different machines. With virtual time synchronization they advance one shared, simulated
+            clock, and none of them may run ahead of what the others have promised. There is no central clock:
+            every participant decides for itself when it may take its next step.
+        </p>
+
+        <ol class="ideas">
+            <li>
+                <h2>Steps</h2>
+                <p>Each participant advances in steps of its own size&nbsp;Δ. Its step handler for time&nbsp;T
+                    simulates the interval [T,&nbsp;T&nbsp;+&nbsp;Δ). Everything it sends is stamped with T, its
+                    <code>Now()</code>.</p>
+            </li>
+            <li>
+                <h2>Announcements</h2>
+                <p>When a step is done, the participant tells every other participant when its next step begins,
+                    with a <code>NextSimTask</code> message.</p>
+            </li>
+            <li>
+                <h2>The rule</h2>
+                <p>A participant may start its step at T only once every other participant has announced a next
+                    step at T or later. Until then, it waits.</p>
+            </li>
+        </ol>
+        <p>
+            That is the whole algorithm
+            (<a href="https://github.com/vectorgrp/sil-kit/blob/v5.0.8/SilKit/source/services/orchestration/TimeConfiguration.cpp#L194-L210"><code>OtherParticipantHasLowerTimepoint</code></a>).
+            Press play to watch it run, step through it event by event, or click anything in the diagram or the
+            trace. The <span class="inline-code-link">code</span> links in the trace lead to the line in SIL Kit
+            that does it.
+        </p>
+    </article>
+
+    <section class="wide" aria-label="Time synchronization player">
+        <silkit-timesync scenario="equal"></silkit-timesync>
+        <noscript><p class="prose">The interactive diagram needs JavaScript.</p></noscript>
+    </section>
+
+    <article class="prose">
+        <h2>What follows from the rule</h2>
+        <ul class="takeaways">
+            <li>
+                <b>The slowest participant sets the pace.</b> Nobody starts T&nbsp;+&nbsp;Δ before everyone has
+                finished the steps before it.
+                <a href="#timesync=slow">One slow step holds everyone</a>
+            </li>
+            <li>
+                <b>One sender's messages arrive in the order it sent them</b>, its <code>NextSimTask</code>s
+                included. Across senders there is no order: SIL Kit doesn't sort messages by timestamp.
+                <a href="#timesync=three">Three participants</a>
+            </li>
+            <li>
+                <b>Sent inside a step, a message is never older than the receiver's <code>Now()</code>.</b>
+                Its timestamp lies in [Now(),&nbsp;Now()&nbsp;+&nbsp;Δ]. With two participants of equal step size
+                it is exactly <code>Now()</code>. A longer receiver step, or a third participant, can make it
+                arrive ahead.
+                <a href="#timesync=diff">Different step sizes</a>
+            </li>
+            <li>
+                <b>Sent outside a step, it can arrive late</b>, by up to the sender's step size. That covers
+                sends from a reception handler or from another thread.
+                <a href="#timesync=reply">Reply from a reception handler</a>
+            </li>
+            <li>
+                <b>A blocking step handler holds up communication.</b> What it sends leaves when it returns, and
+                receptions wait for it. An async handler returns at once and lets messages flow until
+                <code>CompleteSimulationStep()</code>.
+                <a href="#timesync=async">Blocking vs. async</a>
+            </li>
+        </ul>
+
+        <h2>Read more</h2>
+        <div class="links">
+            <section>
+                <h3>Documentation</h3>
+                <ul>
+                    <li><a href="https://vectorgrp.github.io/sil-kit-docs/simulation/simulation.html#virtual-time-synchronization">Virtual time synchronization</a></li>
+                    <li><a href="https://vectorgrp.github.io/sil-kit-docs/simulation/simulation.html#the-time-distribution-algorithm">The time distribution algorithm</a></li>
+                    <li><a href="https://vectorgrp.github.io/sil-kit-docs/simulation/simulation.html#blocking-vs-asynchronous-step-handler">Blocking vs. asynchronous step handler</a></li>
+                    <li><a href="https://vectorgrp.github.io/sil-kit-docs/simulation/simulation.html#properties-and-limitations">Properties and limitations</a>: the timestamp guarantees</li>
+                    <li><a href="https://vectorgrp.github.io/sil-kit-docs/simulation/simulation.html#timestamps-in-messages">Timestamps in messages</a></li>
+                </ul>
+            </section>
+            <section>
+                <h3>Source, SIL Kit v5.0.8</h3>
+                <ul>
+                    <li><a href="https://github.com/vectorgrp/sil-kit/blob/v5.0.8/SilKit/source/services/orchestration/TimeConfiguration.cpp#L194-L210"><code>OtherParticipantHasLowerTimepoint</code></a>: the rule</li>
+                    <li><a href="https://github.com/vectorgrp/sil-kit/blob/v5.0.8/SilKit/source/services/orchestration/TimeConfiguration.cpp#L40-L52"><code>AddSynchronizedParticipant</code></a>: a new peer counts as "not announced"</li>
+                    <li><a href="https://github.com/vectorgrp/sil-kit/blob/v5.0.8/SilKit/source/services/orchestration/TimeSyncService.cpp#L113-L149"><code>ReceiveNextSimTask</code></a>: an announcement can start the next step right away</li>
+                    <li><a href="https://github.com/vectorgrp/sil-kit/blob/v5.0.8/SilKit/source/services/orchestration/TimeSyncService.cpp#L214-L228"><code>AdvanceTimeSimStepSync</code></a>: run the blocking handler, then announce</li>
+                    <li><a href="https://github.com/vectorgrp/sil-kit/blob/v5.0.8/SilKit/source/services/orchestration/TimeSyncService.cpp#L590-L632"><code>CompleteSimulationStep</code></a>: where an async step ends</li>
+                    <li><a href="https://github.com/vectorgrp/sil-kit/blob/v5.0.8/SilKit/include/silkit/services/orchestration/ITimeSyncService.hpp"><code>ITimeSyncService.hpp</code></a>: the public API</li>
+                </ul>
+            </section>
+        </div>
+    </article>
+</main>
+
+<footer class="site-foot prose">
+    <p>
+        The diagram is a model of SIL Kit v5.0.8's virtual time synchronization, checked against its source
+        and documentation. Real-time durations are illustrative. Not shown: network simulators, coupling to
+        the wall clock, and participants joining a running simulation.
+    </p>
+</footer>
+
+<script src="js/timesync-engine.js"></script>
+<script src="js/timesync-scenarios.js"></script>
+<script src="js/timesync-player.js"></script>
+</body>
+</html>

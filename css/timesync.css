@@ -1,0 +1,768 @@
+silkit-timesync {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    outline: none;
+    scroll-margin-top: 12px;
+}
+
+.ts-scenario {
+    padding: 16px 18px 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.ts-select-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+:where(.ts) select,
+:where(.ts) button,
+:where(.ts) input {
+    font: inherit;
+    color: inherit;
+}
+
+:where(.ts) select {
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+.ts-select {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--fg);
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+}
+
+.ts-blurb {
+    margin: 10px 0 8px;
+    max-width: 880px;
+    font-size: 15px;
+}
+
+.ts-moments-head {
+    font-size: 13px;
+    color: var(--faint);
+    margin-bottom: 4px;
+}
+
+.ts-moments {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ts-moment {
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+    text-align: left;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    border-radius: 999px;
+    padding: 3px 12px 3px 4px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.ts-moment:hover {
+    border-color: var(--accent);
+}
+
+.ts-moment:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.ts-moment-t {
+    font: 11px var(--mono);
+    background: var(--code-bg);
+    border-radius: 999px;
+    padding: 1px 6px;
+    color: var(--muted);
+}
+
+.ts-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.ts-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.ts-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--panel);
+    cursor: pointer;
+}
+
+.ts-btn:hover {
+    border-color: var(--accent);
+}
+
+.ts-btn[data-act="play"] {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.ts-btn[data-act="play"] .ts-icon {
+    fill: var(--panel);
+}
+
+.ts-icon {
+    width: 18px;
+    height: 18px;
+    fill: var(--fg);
+}
+
+.ts-scrub {
+    flex: 1 1 180px;
+    min-width: 120px;
+    accent-color: var(--accent);
+}
+
+.ts-clock {
+    font: 12px var(--mono);
+    color: var(--muted);
+    min-width: 18ch;
+}
+
+.ts-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.ts-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+}
+
+.ts-stage {
+    display: flex;
+    flex-direction: column;
+    height: min(76vh, 780px);
+    min-width: 0;
+}
+
+.ts-heads {
+    display: flex;
+    padding: 10px 8px 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.ts-lane-head {
+    padding: 0 5px;
+    min-width: 0;
+}
+
+.ts-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 12px;
+    line-height: 1.45;
+    background: var(--panel);
+    min-height: 92px;
+}
+
+.ts-card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.ts-card-meta {
+    color: var(--faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ts-who {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: 5px;
+    font: 700 12px var(--font);
+    color: var(--panel);
+    background: var(--who-0);
+}
+
+.ts-who.who-1 {
+    background: var(--who-1);
+}
+
+.ts-who.who-2 {
+    background: var(--who-2);
+}
+
+.ts-who.who-3 {
+    background: var(--who-3);
+}
+
+.ts-who.who-net {
+    background: var(--faint);
+}
+
+.ts-pill {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0 8px;
+    font-weight: 600;
+    background: var(--code-bg);
+    color: var(--muted);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ts-pill.running {
+    background: var(--step);
+    color: var(--panel);
+}
+
+.ts-pill.waiting {
+    background: color-mix(in srgb, var(--wait) 22%, transparent);
+    color: var(--fg);
+}
+
+.ts-vals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.ts-vals b,
+.ts-known b {
+    color: var(--fg);
+    font-family: var(--mono);
+    font-weight: 600;
+}
+
+.ts-known {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    color: var(--muted);
+}
+
+.ts-known-item.blocking b {
+    color: var(--wait);
+    text-decoration: underline wavy color-mix(in srgb, var(--wait) 60%, transparent);
+    text-underline-offset: 3px;
+}
+
+.ts-scroll {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+    overscroll-behavior: contain;
+}
+
+.ts-svg {
+    display: block;
+    font-family: var(--font);
+}
+
+.ts-trace-wrap {
+    display: flex;
+    flex-direction: column;
+    height: min(76vh, 780px);
+    border-left: 1px solid var(--line);
+    min-width: 0;
+}
+
+.ts-trace-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 12px 8px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.ts-trace-hint {
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--faint);
+}
+
+.ts-trace {
+    flex: 1;
+    overflow: auto;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0 24px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    position: relative;
+    overscroll-behavior: contain;
+}
+
+.ts-row {
+    display: grid;
+    grid-template-columns: 3.6em 22px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: start;
+    padding: 4px 10px 4px 8px;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+}
+
+.ts-row.future {
+    display: none;
+}
+
+.ts-row:hover,
+.ts-row.hl {
+    background: var(--bg);
+}
+
+.ts-row.cur {
+    border-left-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.ts-row.flash {
+    background: color-mix(in srgb, var(--hl) 30%, transparent);
+}
+
+.ts-row-t {
+    font: 11.5px/1.6 var(--mono);
+    color: var(--faint);
+}
+
+.ts-row .ts-who {
+    height: 18px;
+    min-width: 18px;
+    font-size: 11px;
+}
+
+.ts-row.is-nst .ts-row-text {
+    color: var(--muted);
+}
+
+.ts-row.k-wait .ts-row-text {
+    color: var(--wait);
+}
+
+.ts-row.k-step-start .ts-row-text {
+    font-weight: 600;
+}
+
+.ts-row.k-send .ts-row-text,
+.ts-row.k-send-call .ts-row-text {
+    color: var(--data);
+}
+
+.ts-row.v-late .ts-row-text {
+    color: var(--late);
+    font-weight: 600;
+}
+
+.ts-row.v-ahead .ts-row-text {
+    color: var(--ahead);
+}
+
+.ts-row.inversion .ts-row-text {
+    font-weight: 600;
+}
+
+.ts-code {
+    font: 11px var(--mono);
+    white-space: nowrap;
+    opacity: 0.8;
+}
+
+.hide-nst .is-nst {
+    display: none;
+}
+
+.ts-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    list-style: none;
+    margin: 0;
+    padding: 10px 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.ts-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ts-legend-icon {
+    width: 36px;
+    height: 16px;
+}
+
+.ts-setup {
+    border-top: 1px solid var(--line);
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+.ts-setup summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.ts-params {
+    padding-top: 10px;
+}
+
+.ts-param-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    padding: 6px 0;
+}
+
+.ts-param {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+}
+
+.ts-param input[type="range"] {
+    width: 130px;
+    accent-color: var(--accent);
+}
+
+.ts-param output {
+    font: 12px var(--mono);
+    min-width: 3ch;
+    color: var(--fg);
+}
+
+.ts-param-note {
+    color: var(--faint);
+    font-size: 13px;
+    margin: 8px 0 4px;
+}
+
+.ts-reset {
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 2px 10px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* diagram */
+
+.ts-svg .grid {
+    stroke: var(--line);
+}
+
+.ts-svg .tick,
+.ts-svg .axis-title {
+    fill: var(--faint);
+    font: 11px var(--mono);
+}
+
+.ts-svg .tick {
+    text-anchor: end;
+}
+
+.ts-svg .lifeline {
+    stroke: var(--line-strong);
+    stroke-dasharray: 3 4;
+}
+
+.ts .step {
+    fill: var(--step);
+}
+
+.ts .step-async {
+    fill: var(--panel);
+    stroke: var(--step);
+    stroke-width: 1.5;
+}
+
+.ts .stripe {
+    fill: var(--step);
+    opacity: 0.35;
+}
+
+.ts-svg .step-label {
+    fill: var(--fg);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ts .wait {
+    fill: color-mix(in srgb, var(--wait) 30%, transparent);
+}
+
+.ts-svg .wait {
+    stroke: none;
+}
+
+.ts .hatch {
+    fill: var(--wait);
+}
+
+.ts-svg .wait-label {
+    fill: var(--wait);
+    font-size: 11px;
+}
+
+.ts .msg-nst {
+    stroke: var(--nst);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+}
+
+.ts .head-nst {
+    fill: var(--nst);
+}
+
+.ts .msg-data {
+    stroke: var(--data);
+    stroke-width: 2;
+}
+
+.ts .msg-data.v-late {
+    stroke: var(--late);
+}
+
+.ts .msg-data.v-ahead {
+    stroke: var(--ahead);
+}
+
+.ts .msg-data.outside {
+    stroke-dasharray: 7 3;
+}
+
+.ts-svg .head-data {
+    fill: var(--data);
+}
+
+.ts-svg .head-late {
+    fill: var(--late);
+}
+
+.ts-svg .head-ahead {
+    fill: var(--ahead);
+}
+
+.ts-svg .hit {
+    stroke: transparent;
+    stroke-width: 12;
+}
+
+.ts-svg .nst-label,
+.ts-svg .data-label,
+.ts-svg .badge,
+.ts-svg .wait-label,
+.ts-svg .step-label {
+    paint-order: stroke;
+    stroke: var(--panel);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.ts-svg .nst-label {
+    fill: var(--nst);
+    font-size: 10px;
+}
+
+.ts-svg.dense .nst-label,
+.ts-svg.narrow .wait-label {
+    display: none;
+}
+
+.ts-svg.dense .live .hl .nst-label {
+    display: inline;
+}
+
+.ts-svg .data-label {
+    fill: var(--data);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ts-svg .data-label.v-late,
+.ts-svg .badge.v-late {
+    fill: var(--late);
+}
+
+.ts-svg .data-label.v-ahead,
+.ts-svg .badge.v-ahead {
+    fill: var(--ahead);
+}
+
+.ts-svg .badge {
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.ts-svg .send-call {
+    fill: var(--panel);
+    stroke: var(--data);
+    stroke-width: 1.5;
+}
+
+.ts-svg .queue-line {
+    stroke: var(--panel);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 2;
+}
+
+.ts .arrive-held {
+    fill: var(--panel);
+    stroke: var(--data);
+    stroke-width: 1.5;
+}
+
+.ts .hold-line {
+    stroke: var(--data);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 2;
+}
+
+.ts .arrive-held.nst {
+    stroke: var(--nst);
+}
+
+.ts .hold-line.nst {
+    stroke: var(--nst);
+}
+
+.ts .deliver {
+    fill: var(--data);
+}
+
+.ts-svg .deliver.v-late {
+    fill: var(--late);
+}
+
+.ts-svg .deliver.v-ahead {
+    fill: var(--ahead);
+}
+
+.ts-svg .ghost {
+    opacity: 0.13;
+    pointer-events: none;
+}
+
+.hide-ghost .ts-svg .ghost {
+    display: none;
+}
+
+.ts-svg .live [data-ref] {
+    cursor: pointer;
+}
+
+.ts-svg .live .hl rect,
+.ts-svg .live .hl circle {
+    stroke: var(--hl);
+    stroke-width: 3;
+}
+
+.ts-svg .live .hl line:not(.hit) {
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 3px var(--hl));
+}
+
+.ts-svg .playhead line {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+}
+
+.ts-svg .playhead rect {
+    fill: var(--accent);
+}
+
+.ts-svg .playhead text {
+    fill: var(--panel);
+    font: 600 10.5px var(--mono);
+}
+
+@media (max-width: 960px) {
+    .ts-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ts-stage {
+        height: 68vh;
+    }
+
+    .ts-trace-wrap {
+        height: 42vh;
+        border-left: none;
+        border-top: 1px solid var(--line);
+    }
+}
+
+@media (max-width: 560px) {
+    .ts-card-meta {
+        display: none;
+    }
+
+    .ts-pill {
+        white-space: normal;
+        border-radius: 8px;
+    }
+
+    .ts-scenario,
+    .ts-controls,
+    .ts-legend,
+    .ts-setup {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .ts-card {
+        min-height: 0;
+    }
+
+    .ts-clock {
+        min-width: 0;
+    }
+}
